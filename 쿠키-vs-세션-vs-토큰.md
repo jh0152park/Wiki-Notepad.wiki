@@ -104,14 +104,30 @@ JWT는 토큰 형식으로 되어있음
 그리고 이 Sign in한 정보`(Signed Info)`를 string형태로 유져에게 돌려줌
 
 ```
-Browser  ID+Password   Server     Signed   Browser
-  🌐 ------ 🥷🏻+🔒 -----> 🗄️ -----> ✍🏻 -----> 🌐 
+Browser  ID+Password   Server   Signature   Browser
+  🌐 ------ 🥷🏻+🔒 -----> 🗄️ -----> ✍🏻 ----->  🌐 
                               DB를 건들이지 않고
                            알고리즘을 이용해서 Sign함
-                             그리고 JWT를 전달해줌
+                         그리고 Signed info를 전달해줌
                     sadfsafjsklaf.ASFEasddfsasdf90asfsaf 
-                              대충 이런식으로 생김
+                             대충 이런식으로 생긴 토큰
 ```
+
+이제 서버에 요청(Request)을 보내려면, 세션ID와 비슷하게 서명된 정보(Signed Info) 또는 토큰을 서버로 보내야함
+
+서버는 해당 토큰을 받으면 유효한지 확인하고, 토큰이 유효하다면 인증을 완료한다.
+
+
+
+세션의 경우 단지 서버에서 브라우저로 Session ID를 넘겨주기만 하면 된다 왜냐면 Session에 대한 정보는 별도의 Session DB에 저장되어 있기 때문.
+
+유저(브라우저)가 페이지를 요청(Request)하면 Session ID가 들어있는 Cookie🍪를 확인해 Sessino ID를 Session DB에서 찾으면 됨.
+
+JWT의 경우는 서버는 유저를 인증하는데 필요한 정보를 토큰에 저장함(header.payload.signature), 그리고 이 토큰을 유저에게 줌 (사인해서)
+
+그리고 유저(브라우저)가 페이지를 요청(Request)하면 서버는 해당 Token이 Valid or Invalid 한지만 검증하면 됨(누가 복사했거나, 수정했거나 했는지 확인) 즉 DB를 거치치 않음
+
+염두해야할 것은 JWT는 암호화 되지 않음, 암호화 되면 아무도 못알아 먹기때문. 즉 JWT는 누구나 열어볼 수 있기때문에 비밀정보를 JWT 안에 두면 안됨.
 
 
 
