@@ -65,6 +65,14 @@ Browser   Cookie    Server
 **즉 세션은 요청(Request)가 들어올때마다, 서버가 세션ID가 포함된 쿠키를 받아서 세선ID를 본 다음 세션DB에서 세션ID와 일치하는 유저를 찾아야함**
 **이 말은 요청(Request)가 있을때마다 DB를 찾고 해야한다는 소리, 따라서 User가 늘어남에 따라서 DB Resource가 더 필요하다는 소리**
 
+```
+Browser  ID+Password       Server      DB      Browser
+  🌐 ------ 🥷🏻+🔒+🍪 -----> 🗄️ ----->  🛢️ -----> 🌐 
+                       요청(Request)가 올때마다
+                    쿠키를 받아서 Session ID를 보고
+               Session ID와 일치하는 User를 DB에서 찾아야함
+```
+
 # 토큰 🎫
 
 세션을 이용해서 iOS, Android Application을 만들 수 있지만, 쿠키는 사용할 수 없다 왜냐하면 쿠키는 브라우저에만 있으니까
@@ -80,4 +88,34 @@ Browser   Cookie    Server
 세션과 토큰의 다른점은 예를들어서 하나의 계정으로 여러 유저가 접근한다고 가정할때, 토큰이 유효하다면 여러 유저가 동일한 계정으로 접근을 허용한다. 하지만 세션으로 관리할경우 이미 접속한 이력이 있는 계정이 다시 접속할 경우 제한을 두거나 할 수 있다.
 
 따라서 서비스와 상황에 맞게 적절히 선택해야 한다.
+
+# JWT(Json Web Token) ✨
+
+JWT는 토큰 형식으로 되어있음
+
+유져인증 과정을 JWT로 처리하게 되면 세션DB를 갖고있을 필요가 없고 서버는 유저 인증한다고 많은 일을 하지 않아도 됨!
+
+토큰은 그저 이상하게 생겨먹은 텍스트임 dafa8123asdfdf123AD 처럼, 그저 서버에서 받아서 요청(Request)할때마다 서버에게 보내야 하는것임
+
+유저가 로그인을 할때 세션과 JWT의 차이를 살펴보면
+
+유저 이름과 비밀번호를 서버로 전송하고(여기까진 동일) 들어온 정보가 맞다면 DB에 무언가를 생성하지 않고, 유저ID와 같은것(예를들어)으로 Sign 알고리즘을 이용해서 Sign in을 진행함
+
+그리고 이 Sign in한 정보`(Signed Info)`를 string형태로 유져에게 돌려줌
+
+```
+Browser  ID+Password   Server     Signed   Browser
+  🌐 ------ 🥷🏻+🔒 -----> 🗄️ -----> ✍🏻 -----> 🌐 
+                              DB를 건들이지 않고
+                           알고리즘을 이용해서 Sign함
+                             그리고 JWT를 전달해줌
+                    sadfsafjsklaf.ASFEasddfsasdf90asfsaf 
+                              대충 이런식으로 생김
+```
+
+
+
+
+
+
 
