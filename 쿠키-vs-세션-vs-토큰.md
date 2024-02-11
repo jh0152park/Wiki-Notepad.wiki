@@ -66,7 +66,7 @@ Browser   Cookie    Server
 **이 말은 요청(Request)가 있을때마다 DB를 찾고 해야한다는 소리, 따라서 User가 늘어남에 따라서 DB Resource가 더 필요하다는 소리**
 
 ```
-Browser  ID+Password       Server      DB      Browser
+Browser    ID+Password     Server      DB      Browser
   🌐 ------ 🥷🏻+🔒+🍪 -----> 🗄️ ----->  🛢️ -----> 🌐 
                        요청(Request)가 올때마다
                     쿠키를 받아서 Session ID를 보고
