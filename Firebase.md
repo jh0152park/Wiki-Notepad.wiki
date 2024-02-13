@@ -59,3 +59,5 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 ```
+
+# Email + Password로 인증 없이 계정 만들기(CreateWithEmailAndPassword)
